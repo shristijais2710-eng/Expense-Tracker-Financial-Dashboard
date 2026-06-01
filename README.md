@@ -1,5 +1,6 @@
-<<<<<<< HEAD
-# Expense Tracker App
+
+# Expense-Tracker-Financial-Dashboard
+A full-stack Expense Tracker and Financial Dashboard built with Python, Flask, SQLite, HTML, CSS, and JavaScript. Track income and expenses, visualize spending patterns with interactive charts, and gain real-time financial insights through an intuitive dashboard.
 
 A simple expense tracking web application with FastAPI backend and HTML/JavaScript frontend.
 
@@ -73,6 +74,5 @@ Then visit: `http://localhost:8080`
 - View total expenses and count
 - Simple and clean UI
 =======
-# Expense-Tracker-Financial-Dashboard
-A full-stack Expense Tracker and Financial Dashboard built with Python, Flask, SQLite, HTML, CSS, and JavaScript. Track income and expenses, visualize spending patterns with interactive charts, and gain real-time financial insights through an intuitive dashboard.
->>>>>>> 5bad556ed3711383f24505ff29fabb57a648ee86
+
+
