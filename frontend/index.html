@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="auth-container">
+        <div class="auth-box">
+            <h1>💰 Expense Tracker</h1>
+            
+            <div id="login-form">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <input type="text" id="loginUsername" placeholder="Username or email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button>Login</button>
+                    <p><a onclick="toggleForms()">Sign Up instead</a></p>
+                </form>
+            </div>
+
+            <div id="signup-form" class="hidden">
+                <h2>Sign Up</h2>
+                <form id="signupForm">
+                    <input type="text" id="signupUsername" placeholder="Username" required>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                    <button>Sign Up</button>
+                    <p><a onclick="toggleForms()">Login instead</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Screen -->
+    <div id="app-container" class="hidden">
+        <nav>
+            <h1>💰 Expense Tracker</h1>
+            <div>
+                <span id="usernameDisplay"></span>
+                <button id="graphDashboardBtn" onclick="openDashboard()">Graph Dashboard</button>
+                <button id="viewAllRecordsBtn" onclick="openAllRecords()">All Records</button>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="add-section">
+                <div class="form-row">
+                    <h2>Add Expense</h2>
+                    <form id="expenseForm">
+                        <input type="text" id="expenseTitle" placeholder="Title" required>
+                        <div class="amount-group">
+                            <button type="button" class="currency-btn" id="expenseCurrencyBtn">$</button>
+                            <input type="number" id="expenseAmount" placeholder="Amount" step="0.01" required>
+                        </div>
+                        <select id="expenseCategory" required>
+                            <option value="">Category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Health">Health</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <button>Add Expense</button>
+                    </form>
+                </div>
+                <div class="form-row">
+                    <h2>Add Income</h2>
+                    <form id="incomeForm">
+                        <input type="text" id="incomeTitle" placeholder="Title" required>
+                        <div class="amount-group">
+                            <button type="button" class="currency-btn" id="incomeCurrencyBtn">$</button>
+                            <input type="number" id="incomeAmount" placeholder="Amount" step="0.01" required>
+                        </div>
+                        <button>Add Income</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <p><font color="#0f172a">Total Income</font></p>
+                    <h3 id="totalIncome">$0.00</h3>
+                </div>
+                <div class="stat">
+                    <p>Total Expenses</p>
+                    <h3 id="totalExpenses">$0.00</h3>
+                </div>
+                <div class="stat">
+                    <p>Remaining Balance</p>
+                    <h3 id="balance">$0.00</h3>
+                </div>
+                <div class="stat">
+                    <p>Expense Count</p>
+                    <h3 id="expenseCount">0</h3>
+                </div>
+            </div>
+
+            <div class="lists-grid">
+                <div class="list-section">
+                    <h2>Incomes</h2>
+                    <div id="incomesList"></div>
+                </div>
+                <div class="list-section">
+                    <h2>Expenses</h2>
+                    <div id="expensesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>
+        function openDashboard() {
+            if (!localStorage.getItem('token')) {
+                alert('Please log in to view your graph dashboard.');
+                return;
+            }
+            window.location.href = '/dashboard';
+        }
+
+        function openAllRecords() {
+            if (!localStorage.getItem('token')) {
+                alert('Please log in to view your records.');
+                return;
+            }
+            window.location.href = '/records';
+        }
+    </script>
+</body>
+</html>

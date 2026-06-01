@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Records - Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="records-page">
+    <div class="dashboard-root records-layout">
+        <nav class="navbar dashboard-navbar records-nav">
+            <div class="brand-group">
+                <span class="brand-badge">DB</span>
+                <div>
+                    <h1>All Records</h1>
+                    <p class="nav-subtext">From <code>expenses.db</code> · <span id="recordsUsername">your account</span></p>
+                </div>
+            </div>
+            <div class="nav-actions records-nav-actions">
+                <button type="button" class="feature-button records-nav-btn" id="refreshRecordsBtn">Refresh</button>
+                <button type="button" class="feature-button records-nav-btn" onclick="window.location.href='/dashboard'">Graph Dashboard</button>
+                <button type="button" class="feature-button records-nav-btn" onclick="window.location.href='/'">Back to Tracker</button>
+            </div>
+        </nav>
+
+        <section class="dashboard-header records-intro">
+            <div>
+                <p class="eyebrow">Financial summary</p>
+                <h2>Expense &amp; income records</h2>
+                <p class="subtext">Live totals and tables for your logged-in account.</p>
+            </div>
+            <div class="status-chip">
+                <span class="status-dot"></span>
+                <span id="recordsStatus">Loading…</span>
+            </div>
+        </section>
+
+        <p id="recordsError" class="records-error hidden"></p>
+
+        <section class="dashboard-card-row records-summary-row">
+            <article class="summary-card summary-card-income">
+                <p>Total Income</p>
+                <h2 id="totalIncomeDisplay">$0.00</h2>
+                <span class="summary-meta" id="incomeCountMeta">0 entries</span>
+            </article>
+            <article class="summary-card summary-card-expense">
+                <p>Total Expense</p>
+                <h2 id="totalExpenseDisplay">$0.00</h2>
+                <span class="summary-meta" id="expenseCountMeta">0 entries</span>
+            </article>
+            <article class="summary-card summary-card-balance">
+                <p>Balance</p>
+                <h2 id="balanceDisplay">$0.00</h2>
+                <span class="summary-meta">Income − expenses</span>
+            </article>
+            <article class="summary-card">
+                <p>Database</p>
+                <h2 class="summary-db-name">expenses.db</h2>
+                <span class="summary-meta">Synced on load</span>
+            </article>
+        </section>
+
+        <section class="panel chart-panel records-panel records-table-section">
+            <div class="panel-header records-section-header">
+                <div class="records-section-title">
+                    <span class="section-icon section-icon-expense">−</span>
+                    <div>
+                        <h3>Expenses</h3>
+                        <p><code>id</code> · <code>title</code> · <code>amount</code> · <code>category</code> · <code>user_id</code></p>
+                    </div>
+                </div>
+                <span class="record-count-badge record-count-expense" id="expenseRowCount">0 rows</span>
+            </div>
+            <div class="records-table-wrap">
+                <table class="records-table" id="expensesTable">
+                    <thead>
+                        <tr>
+                            <th>id</th>
+                            <th class="col-title">title</th>
+                            <th class="col-amount">amount</th>
+                            <th>category</th>
+                            <th>user_id</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expensesTableBody">
+                        <tr><td colspan="5" class="records-loading">Loading expenses…</td></tr>
+                    </tbody>
+                    <tfoot id="expensesTableFoot" class="hidden">
+                        <tr class="records-total-row">
+                            <td colspan="2">Total expense</td>
+                            <td class="records-amount col-amount" id="expenseTableTotal">$0.00</td>
+                            <td colspan="2"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel chart-panel records-panel records-table-section">
+            <div class="panel-header records-section-header">
+                <div class="records-section-title">
+                    <span class="section-icon section-icon-income">+</span>
+                    <div>
+                        <h3>Income</h3>
+                        <p><code>id</code> · <code>title</code> · <code>amount</code> · <code>user_id</code></p>
+                    </div>
+                </div>
+                <span class="record-count-badge record-count-income" id="incomeRowCount">0 rows</span>
+            </div>
+            <div class="records-table-wrap">
+                <table class="records-table" id="incomesTable">
+                    <thead>
+                        <tr>
+                            <th>id</th>
+                            <th class="col-title">title</th>
+                            <th class="col-amount">amount</th>
+                            <th>user_id</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incomesTableBody">
+                        <tr><td colspan="4" class="records-loading">Loading incomes…</td></tr>
+                    </tbody>
+                    <tfoot id="incomesTableFoot" class="hidden">
+                        <tr class="records-total-row">
+                            <td colspan="2">Total income</td>
+                            <td class="records-amount col-amount" id="incomeTableTotal">$0.00</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/record.js"></script>
+</body>
+</html>
